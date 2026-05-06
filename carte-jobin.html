@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carte de Montréal - Jobin 1834</title>
+  <link rel="stylesheet" href="viewer.css?v=5">
+</head>
+<body>
+  <header class="page-header">
+    <a class="back-link" href="index.html">Index</a>
+    <h1>Carte de Montréal - Jobin 1834</h1>
+    <nav class="page-nav" aria-label="Navigation entre les oeuvres">
+      <a href="hippo.html?v=5">Précédent: Hippocratis Cois</a>
+      <a href="hore.html?v=5">Suivant: Hore dive Virginis Marie</a>
+    </nav>
+  </header>
+
+  <main class="single-viewer">
+    <div id="viewer" class="viewer"></div>
+    <p id="viewer-error" class="viewer-error" hidden></p>
+  </main>
+
+  <script src="https://openseadragon.github.io/openseadragon/openseadragon.min.js"></script>
+  <script>
+    var viewer = OpenSeadragon({
+      id: "viewer",
+      prefixUrl: "https://openseadragon.github.io/openseadragon/images/",
+      tileSources: {
+        Image: {
+          xmlns: "http://schemas.microsoft.com/deepzoom/2008",
+          Url: "images/carte_jobin_1834_files/",
+          Format: "jpeg",
+          Overlap: "1",
+          TileSize: "512",
+          Size: {
+            Width: "15389",
+            Height: "8251"
+          }
+        }
+      },
+      showNavigator: true,
+      animationTime: 0.5,
+      blendTime: 0.1
+    });
+
+    viewer.addHandler("open-failed", function(event) {
+      var error = document.getElementById("viewer-error");
+      error.textContent = "Erreur OpenSeadragon: " + event.message;
+      error.hidden = false;
+    });
+  </script>
+</body>
+</html>

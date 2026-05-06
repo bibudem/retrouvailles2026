@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hore dive Virginis Marie</title>
+  <link rel="stylesheet" href="viewer.css?v=5">
+</head>
+<body>
+  <header class="page-header">
+    <a class="back-link" href="index.html">Index</a>
+    <h1>Hore dive Virginis Marie</h1>
+    <nav class="page-nav" aria-label="Navigation entre les oeuvres">
+      <a href="carte-jobin.html?v=5">Précédent: Carte de Montréal - Jobin 1834</a>
+      <a href="hippo.html?v=5">Suivant: Hippocratis Cois</a>
+    </nav>
+  </header>
+
+  <main class="viewer-grid">
+    <section class="viewer-panel" aria-label="Hore 1">
+      <h2>1</h2>
+      <div id="hore1" class="viewer"></div>
+    </section>
+    <section class="viewer-panel" aria-label="Hore 2">
+      <h2>2</h2>
+      <div id="hore2" class="viewer"></div>
+    </section>
+    <section class="viewer-panel" aria-label="Hore 3">
+      <h2>3</h2>
+      <div id="hore3" class="viewer"></div>
+    </section>
+  </main>
+
+  <script src="https://openseadragon.github.io/openseadragon/openseadragon.min.js"></script>
+  <script>
+    function dziSource(name, width, height) {
+      return {
+        Image: {
+          xmlns: "http://schemas.microsoft.com/deepzoom/2008",
+          Url: "images/" + name + "_files/",
+          Format: "jpeg",
+          Overlap: "1",
+          TileSize: "512",
+          Size: {
+            Width: String(width),
+            Height: String(height)
+          }
+        }
+      };
+    }
+
+    [
+      { id: "hore1", tileSource: dziSource("Hore1", 13170, 19788) },
+      { id: "hore2", tileSource: dziSource("Hore2", 10336, 13192) },
+      { id: "hore3", tileSource: dziSource("Hore3", 10088, 13192) }
+    ].forEach(({ id, tileSource }) => {
+      OpenSeadragon({
+        id,
+        prefixUrl: "https://openseadragon.github.io/openseadragon/images/",
+        tileSources: tileSource,
+        showNavigator: true,
+        animationTime: 0.5,
+        blendTime: 0.1
+      });
+    });
+  </script>
+</body>
+</html>
